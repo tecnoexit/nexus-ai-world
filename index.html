@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS AI WORLD — prototipo</title>
+  <meta name="description" content="Prototipo jugable de NEXUS AI WORLD: un mundo web con personajes autónomos impulsados por IA, inspirado en HER (2013)." />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <header id="hud">
+    <h1>NEXUS AI WORLD</h1>
+    <p class="tag">Prototipo v0.1 · mundo web con personajes autónomos</p>
+    <p class="hint">Arrastrá para orbitar · rueda para zoom · <strong>click en un personaje para hablar</strong></p>
+    <p class="badge">Diálogo simulado local (sin API) · IA real conectable en <code>src/dialogue.js</code></p>
+  </header>
+
+  <aside id="chat" hidden>
+    <div id="chat-head">
+      <span id="chat-name">—</span>
+      <button id="chat-close" title="Cerrar">×</button>
+    </div>
+    <div id="chat-log"></div>
+    <form id="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Escribile algo…" />
+      <button type="submit">Enviar</button>
+    </form>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
