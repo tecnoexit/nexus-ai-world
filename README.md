@@ -1,85 +1,53 @@
-# NEXUS AI WORLD
+# NEXUS — Alien Child
 
-> Un videojuego web inspirado en **HER** (2013, Spike Jonze): un mundo con personajes autónomos impulsados por IA, construido con **ThreeJS** y pensado como **open source**.
+> Simulador/teaser visual fan que recrea la fantasía del videojuego holográfico que juega Theodore en *HER* (2013): un avatar explora un entorno alienígena y el gancho es dirigirlo con gestos frente a la webcam.
 
-**Demo jugable:** https://tecnoexit.github.io/nexus-ai-world/
-**Video demo:** [`docs/demo.mp4`](docs/demo.mp4)
-**Prototipo:** v0.1 · estado inicial, buscando colaboradores
+**Demo:** https://tecnoexit.github.io/nexus-ai-world/
 
----
+**Video:** [`docs/demo.mp4`](docs/demo.mp4)
+**Estado:** primera pasada visual; no pretende ser un juego completo ni un mundo abierto terminado. La muestra automática busca comunicar el concepto en pocos segundos.
 
-## Qué es esto
+## Referencia
 
-En 2013 la película *HER* imaginó una IA con la que podías hablar de verdad.
-NEXUS AI WORLD es nuestro intento de acercarnos a esa idea en formato videojuego web:
-un mundo 3D accesible desde el navegador donde los personajes **deciden por sí mismos**
-qué hacer (explorar, socializar, descansar) y con los que podés **conversar**.
+La secuencia del juego se conoce como **Alien Child**. En la película, Theodore recorre túneles holográficos y se encuentra con un personaje alienígena. El diseño original fue dirigido por David O’Reilly. En una entrevista, O’Reilly describe la navegación gestual como control de las extremidades del avatar y de la cámara; la escena se produjo con proyección y una perspectiva holográfica compuesta.
 
-Este repositorio contiene el **prototipo v0.1**, jugable y sin build: HTML + ES modules + ThreeJS por CDN.
+- [Entrevista a David O’Reilly y Kevin Dart — VICE](https://www.vice.com/en/article/meet-the-real-world-designers-behind-the-fictional-video-games-of-her/)
+- [Secuencia Alien Child/Hologram — Motionographer](https://motionographer.com/2014/06/09/her-alien-child-hologram-sequences/)
+- [Escena del videojuego — YouTube](https://www.youtube.com/watch?v=c8zDDPP3REE)
 
-## Qué hace el prototipo (hoy)
+La película muestra solo fragmentos, no un juego comercial completo ni un mapa abierto navegable. Este prototipo expande el espacio explorable como homenaje, sin reutilizar modelos, audio ni otros archivos extraídos de la película. **No es un producto oficial ni está afiliado con los autores o titulares de *HER*.**
 
-- Mundo 3D cálido al atardecer (estética HER) con plaza, orbe pulsante y ciudad de fondo.
-- **5 personajes autónomos** con una IA de utilidad simple (necesidades de socializar / explorar / descansar) que eligen su propia acción.
-- **Click en un personaje** para abrir un panel de chat y conversar.
-- Cámara orbital (arrastrar / zoom).
-- Cero dependencias de build: se sirve como sitio estático (GitHub Pages).
+## Controles
 
-## Honestidad del prototipo
+- **Teclado:** `W/A/S/D` o flechas para moverte y girar.
+- **Mouse:** arrastrar para girar la orientación.
+- **Webcam (opcional):** pulsá **Activar cámara** y concedé permiso. Colocá una mano frente a la cámara: subirla avanza y moverla a los lados gira.
+- **Interacción:** click en el personaje alienígena para ver una línea de diálogo local, preescrita.
 
-El diálogo de los personajes es un **simulador local por reglas** (`src/dialogue.js`),
-**no un modelo de IA real**. Existe para demostrar la interacción y el tono sin API keys ni backend.
-Conectar un LLM real es el siguiente hito del roadmap (ver abajo). No prometemos más de lo que hay.
+El seguimiento de manos se ejecuta en el navegador usando MediaPipe Tasks Vision; las imágenes de cámara no se envían a un servidor. El navegador requiere un contexto seguro para conceder cámara (GitHub Pages o `localhost`). El control por teclado sigue disponible si no querés habilitar la cámara.
 
-## Correrlo localmente
+## Correr localmente
 
-No hay build. Serví la carpeta con cualquier servidor estático:
+Serví la carpeta con cualquier servidor estático:
 
 ```bash
-# con Python
 python -m http.server 8080
-# o con Node
-npx serve .
 ```
 
-Abrí `http://localhost:8080`. (Necesita internet para el CDN de ThreeJS.)
-
-## Estructura
-
-```
-index.html          entrada + HUD + panel de chat
-src/main.js         bucle, cámara, interacción, chat
-src/world.js        escenario (luces, plaza, orbe, ciudad)
-src/agents.js       personajes autónomos (IA de utilidad)
-src/dialogue.js     diálogo simulado local (punto para conectar un LLM)
-src/style.css       UI cálida estilo HER
-docs/demo.mp4       video demostrativo
-```
+Abrí `http://localhost:8080`. Three.js y el modelo de seguimiento de manos se cargan desde CDN, por lo que necesitás conexión a internet.
 
 ## Roadmap
 
-- [ ] Conectar un LLM real a `dialogue.js` (interfaz de proveedor intercambiable).
-- [ ] Memoria persistente por personaje entre sesiones.
-- [ ] Más comportamientos autónomos (relaciones entre agentes, rutinas).
-- [ ] Mundo más grande y editable; guardado de progreso.
-- [ ] Multijugador ligero / presencia compartida.
-- [ ] Audio ambiental y voces.
+- [ ] Ajustar la silueta del avatar, el guía alienígena, la iluminación y las formas del entorno con más referencias de la escena.
+- [ ] Expandir los túneles y rutas conectadas manteniendo navegación libre.
+- [ ] Mejorar la animación procedural de caminar y las reacciones del guía.
+- [ ] Afinar gestos, calibración y accesibilidad del control por webcam.
+- [ ] Añadir audio propio, sin extraer voces ni música de la película.
 
 ## Contribuir
 
-Buscamos **devs (ThreeJS / WebGL, IA), artistas 3D, game designers** y personas que quieran apoyar o difundir.
-No hace falta ser experto: abrir issues, proponer ideas y compartir el proyecto también suma.
-
-1. Hacé fork y creá una rama.
-2. Abrí un issue describiendo qué querés construir o corregir.
-3. Mandá un pull request.
-
-## Apoyar el proyecto
-
-- **Aporte:** el QR del flyer lleva al aporte vía Binance (`https://app.binance.com/uni-qr/AQC3ubqf`).
-- **Difusión:** compartir el proyecto ayuda tanto como un aporte.
-- **Contacto:** [@alvarop95837980 en X](https://x.com/alvarop95837980) · LinkedIn en el perfil de X.
+Buscamos colaboradores en Three.js/WebGL, animación, arte 3D, interacción por cámara y diseño de juegos. Abrí un issue con ideas o mejoras; también se aceptan pull requests.
 
 ## Licencia
 
-[MIT](LICENSE) — usalo, modificalo y sumate.
+Código bajo [MIT](LICENSE). Los nombres y la referencia a *HER* se usan para identificar el homenaje; el proyecto no es oficial.

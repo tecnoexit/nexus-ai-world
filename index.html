@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS AI WORLD — prototipo</title>
-  <meta name="description" content="Prototipo jugable de NEXUS AI WORLD: un mundo web con personajes autónomos impulsados por IA, inspirado en HER (2013)." />
+  <meta name="description" content="Simulador visual fan de Alien Child, el videojuego holográfico que juega Theodore en HER (2013), con exploración 3D y una muestra de control gestual." />
+  <meta name="theme-color" content="#09121d" />
+  <title>NEXUS — Alien Child · recreación fan</title>
   <link rel="stylesheet" href="./src/style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
       }
     }
   </script>
 </head>
 <body>
   <div id="app"></div>
-
   <header id="hud">
-    <h1>NEXUS AI WORLD</h1>
-    <p class="tag">Prototipo v0.1 · mundo web con personajes autónomos</p>
-    <p class="hint">Arrastrá para orbitar · rueda para zoom · <strong>click en un personaje para hablar</strong></p>
-    <p class="badge">Diálogo simulado local (sin API) · IA real conectable en <code>src/dialogue.js</code></p>
+    <p class="eyebrow">PROTOTIPO FAN · NO OFICIAL</p>
+    <h1>ALIEN CHILD</h1>
+    <p class="tag">Simulador visual fan del videojuego holográfico de <em>HER</em> (2013)</p>
+    <p class="hint">El gesto es el mando: elevá la mano para avanzar y movela a los lados para girar.</p>
+    <p id="game-status" role="status">Escena de muestra · activá la cámara para dirigir al explorador</p>
+    <button id="camera-toggle" type="button">Probar control con cámara</button>
+    <p class="privacy">La cámara solo se activa si la autorizás; el seguimiento de manos se procesa en tu dispositivo.</p>
   </header>
 
-  <aside id="chat" hidden>
-    <div id="chat-head">
-      <span id="chat-name">—</span>
-      <button id="chat-close" title="Cerrar">×</button>
-    </div>
-    <div id="chat-log"></div>
-    <form id="chat-form">
-      <input id="chat-input" type="text" autocomplete="off" placeholder="Escribile algo…" />
-      <button type="submit">Enviar</button>
-    </form>
+  <video id="camera-preview" autoplay muted playsinline hidden aria-label="Vista previa local de cámara"></video>
+  <aside id="guide-card" hidden aria-live="polite">
+    <strong>ALIEN CHILD</strong>
+    <p id="guide-text"></p>
   </aside>
+  <footer id="controls-note">
+    <span>EXPLORACIÓN ALIENÍGENA</span>
+    <span>GESTOS CON WEBCAM · W/A/S/D COMO ALTERNATIVA</span>
+  </footer>
 
   <script type="module" src="./src/main.js"></script>
 </body>
